@@ -36,3 +36,4 @@ Instead of directly providing solutions, CodeVista encourages students to identi
 CodeVista/
 ├── app.js
 ├── server.js
+<img width="1917" height="900" alt="image" src="https://github.com/user-attachments/assets/af151b03-f1ed-4875-aae9-4e28371db07f" />
