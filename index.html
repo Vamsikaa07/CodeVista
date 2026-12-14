@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVista - Interactive Visual IDE Workspace</title>
+    <!-- Outfit, Inter, and JetBrains Mono fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="codevista-dark">
+    <!-- App Shell Container -->
+    <div class="app-shell">
+        
+        <!-- Header -->
+        <header class="app-navbar">
+            <div class="brand-group">
+                <div class="brand-logo-svg">
+                    <svg viewBox="0 0 100 100" width="32" height="32">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a855f7" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="46" fill="url(#logoGrad)" />
+                        <text x="50%" y="60%" font-family="'Outfit', sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle">CV</text>
+                    </svg>
+                </div>
+                <div class="brand-text-stack">
+                    <h1 class="brand-name">CodeVista</h1>
+                    <span class="brand-motto">From Writing Code to Understanding Code</span>
+                </div>
+            </div>
+            
+            <div class="header-stepper-indicator">
+                <span class="step-indicator-lbl">Execution Step</span>
+                <span class="step-indicator-val" id="headerStepCounter">1 / 3</span>
+            </div>
+            
+            <div class="header-navbar-actions">
+                <!-- Workspace Layout Focus Switcher -->
+                <div class="layout-switch-bar">
+                    <button type="button" class="layout-btn active" id="layoutBtn-default" title="3-Column Workspace"><i class="fa-solid fa-columns"></i></button>
+                    <button type="button" class="layout-btn" id="layoutBtn-editor" title="Focus Java IDE"><i class="fa-solid fa-code"></i></button>
+                    <button type="button" class="layout-btn" id="layoutBtn-visualizer" title="Focus Visualizer"><i class="fa-solid fa-chart-simple"></i></button>
+                    <button type="button" class="layout-btn" id="layoutBtn-coach" title="Focus AI Coach"><i class="fa-solid fa-robot"></i></button>
+                    <div style="width: 1px; background-color: var(--border-main); margin: 4px 2px;"></div>
+                    <button type="button" class="layout-btn" id="layoutBtn-resetLayout" title="Reset Workspace Layout"><i class="fa-solid fa-arrows-rotate"></i></button>
+                </div>
+
+                <button type="button" class="nav-icon-btn" id="themeToggleBtn" title="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button type="button" class="nav-btn nav-btn-outline" id="btnHeaderReset">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Workspace -->
+        <main class="dashboard-grid" id="layoutContainer">
+            
+            <!-- PANEL 1: Java IDE -->
+            <section class="panel-card editor-card" id="editorPanel" draggable="true">
+                <div class="panel-header drag-handle">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-file-code tab-java-icon"></i>
+                        <span class="tab-title">LinkedList.java</span>
+                        <span class="collapsed-title">Java IDE</span>
+                    </div>
+                    <div class="panel-header-actions">
+                        <div class="lang-dropdown">
+                            <span>Java</span> <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="window-controls">
+                            <button class="win-btn btn-collapse" title="Collapse Panel"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="win-btn btn-maximize" title="Maximize Panel"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="editor-body">
+                    <div id="monacoEditorContainer" style="width: 100%; height: 100%;"></div>
+                </div>
+                
+                <!-- Vertical console resize splitter handle -->
+                <div class="console-splitter" id="consoleSplitter"></div>
+
+                <!-- Output Console Box -->
+                <div class="console-box" id="consoleBox">
+                    <div class="console-header">
+                        <span>Output Console</span>
+                        <button class="win-btn" id="btnClearConsole" title="Clear console">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="console-content" id="consoleContent">
+                        System initialized. Ready to compile Java code.
+                    </div>
+                </div>
+                
+                <div class="editor-footer">
+                    <button type="button" class="btn btn-primary-violet" id="btnRun">
+                        <i class="fa-solid fa-play"></i> Run Code
+                    </button>
+                    <button type="button" class="btn btn-outline" id="btnReset">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- SPLITTER 1 -->
+            <div class="panel-splitter" id="splitter-1"></div>
+
+            <!-- PANEL 2: Execution Visualization -->
+            <section class="panel-card visualizer-card" id="visualizerPanel" draggable="true">
+                <div class="panel-header drag-handle">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-wave-square wave-icon"></i>
+                        <span class="panel-title-txt">Execution Visualization</span>
+                        <span class="collapsed-title">Visualization</span>
+                    </div>
+                    <div class="panel-header-actions">
+                        <span class="live-mode-badge"><span class="badge-dot"></span> Live Mode</span>
+                        <div class="window-controls">
+                            <button class="win-btn btn-collapse" title="Collapse Panel"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="win-btn btn-maximize" title="Maximize Panel"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ready Placeholder State -->
+                <div class="visualizer-placeholder" id="visualizerPlaceholder">
+                    <i class="fa-solid fa-cubes-stacked placeholder-pulse" style="font-size: 2.5rem; color: var(--accent-purple-glow); margin-bottom: 1.25rem; display: block;"></i>
+                    <h3 style="font-size: 0.95rem; font-weight: 600; color: #ffffff; margin: 0 0 0.5rem 0;">Ready to Visualize</h3>
+                    <p style="font-size: 0.74rem; color: var(--text-muted); max-width: 280px; margin: 0 auto; line-height: 1.5; text-align: center;">Click the <b>Run Code</b> button in the editor to compile and trace your data structure's execution.</p>
+                </div>
+                
+                <div class="visualizer-body hidden" id="visualizerBody">
+                    <!-- Operation Indicator Box -->
+                    <div class="operation-info-box">
+                        <span class="op-lbl">Operation</span>
+                        <span class="op-val" id="operationText">Inserting 10 at Head</span>
+                    </div>
+                    
+                    <!-- Whiteboard canvas area -->
+                    <div class="canvas-area">
+                        <div class="canvas-grid-dots"></div>
+                        <div class="canvas-heap" id="visualHeap">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Variable Inspector Scope Panel -->
+                    <div class="variable-inspector-panel">
+                        <div class="inspector-grid" id="variablesScope">
+                            <!-- Loaded dynamically step-by-step -->
+                        </div>
+                    </div>
+                    
+                    <!-- Step description block -->
+                    <div class="step-desc-box">
+                        <span class="desc-lbl">Step Description</span>
+                        <p class="desc-val" id="stepDescriptionText">Select Next Step to start the code traversal walkthrough.</p>
+                    </div>
+                </div>
+                
+                <div class="visualizer-footer hidden" id="visualizerFooter">
+                    <button class="btn btn-stepper" id="btnPrev">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    
+                    <!-- Dot page indicators -->
+                    <div class="dot-indicators" id="dotIndicators">
+                        <!-- Rendered by JS -->
+                    </div>
+                    
+                    <button class="btn btn-stepper" id="btnNext">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SPLITTER 2 -->
+            <div class="panel-splitter" id="splitter-2"></div>
+
+             <!-- PANEL 3: AI Learning Coach -->
+            <section class="panel-card coach-card" id="coachPanel" draggable="true">
+                <div class="panel-header drag-handle">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-robot coach-robot-icon"></i>
+                        <span class="panel-title-txt">AI Learning Coach</span>
+                        <span class="collapsed-title">AI Coach</span>
+                    </div>
+                    <div class="panel-header-actions">
+                        <i class="fa-solid fa-sparkles spark-icon"></i>
+                        <div class="window-controls">
+                            <button class="win-btn btn-collapse" title="Collapse Panel"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="win-btn btn-maximize" title="Maximize Panel"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coach-body">
+
+                    <!-- Notion-style warning/crash box -->
+                    <div class="crash-exception-box hidden" id="coachErrorBox">
+                        <div class="crash-header">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Exception Detected
+                        </div>
+                        <div class="crash-body">
+                            <strong class="crash-title">NullPointerException</strong>
+                            <p class="crash-msg">Cannot read field "next" because "curr" is null</p>
+                        </div>
+                    </div>
+
+                    <!-- Hint Feedback Status Tracker -->
+                    <div class="feedback-tracker-card" id="feedbackTrackerCard">
+                        <div class="tracker-title">
+                            <i class="fa-solid fa-clipboard-check"></i> Hint Feedback Tracker
+                        </div>
+                        <div class="tracker-cells">
+                            <div class="tracker-cell" id="trackerCell-1">Hint 1 <span class="status-badge pending">Pending</span></div>
+                            <div class="tracker-cell" id="trackerCell-2">Hint 2 <span class="status-badge pending">Pending</span></div>
+                            <div class="tracker-cell" id="trackerCell-3">Hint 3 <span class="status-badge pending">Pending</span></div>
+                            <div class="tracker-cell" id="trackerCell-4">Hint 4 <span class="status-badge pending">Pending</span></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Hints Stack -->
+                    <div class="hints-section">
+                        <div class="hints-section-header">
+                            <span class="hints-title">Hints</span>
+                            <span class="hints-progress-badge" id="hintsCountBadge">Hint 1 of 3</span>
+                        </div>
+                        
+                        <div class="hints-container-stack" id="hintsList">
+                            <!-- Hints items are rendered here dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coach-footer">
+                    <div class="coach-motto-badge">
+                        <i class="fa-regular fa-heart"></i> Take your time. Think. Visualize. Understand.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER BAR: Topic Metadata -->
+        <footer class="app-insights-bar">
+            <div class="insight-bar-item">
+                <div class="bar-icon"><i class="fa-solid fa-list-ul"></i></div>
+                <div class="bar-text">
+                    <span class="bar-lbl">Current Topic</span>
+                    <strong class="bar-val" id="footerTopic">Linked List</strong>
+                </div>
+            </div>
+            <div class="bar-divider"></div>
+            <div class="insight-bar-item">
+                <div class="bar-icon difficulty-bars"><i class="fa-solid fa-signal"></i></div>
+                <div class="bar-text">
+                    <span class="bar-lbl">Difficulty</span>
+                    <strong class="bar-val" id="footerDifficulty">Medium</strong>
+                </div>
+            </div>
+            <div class="bar-divider"></div>
+            <div class="insight-bar-item">
+                <div class="bar-icon concept-cube"><i class="fa-solid fa-cubes"></i></div>
+                <div class="bar-text">
+                    <span class="bar-lbl">Concept</span>
+                    <strong class="bar-val" id="footerConcept">Pointer Manipulation</strong>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+    
+    <script src="app.js?v=9"></script>
+</body>
+</html>
