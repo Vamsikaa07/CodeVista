@@ -29,6 +29,8 @@ Instead of directly providing solutions, CodeVista encourages students to identi
 3. Gemini API generates contextual debugging guidance.
 4. The user receives progressive hints to understand and correct mistakes.
 5. Interactive visualizations help learners understand data structure operations.
+   
+<img width="1917" height="900" alt="image" src="https://github.com/user-attachments/assets/48ae36b5-cc99-41e8-82d3-13975bbbf372" />
 
 ## 📂 Project Structure
 
@@ -36,4 +38,5 @@ Instead of directly providing solutions, CodeVista encourages students to identi
 CodeVista/
 ├── app.js
 ├── server.js
-<img width="1917" height="900" alt="image" src="https://github.com/user-attachments/assets/af151b03-f1ed-4875-aae9-4e28371db07f" />
+
+
